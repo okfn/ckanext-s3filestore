@@ -138,6 +138,12 @@ Optional:
     #       If S3 Versioning is not enabled, then file is not recoverable.
     ckanext.s3filestore.delete_non_current_days = 90
 
+    # Whether to copy the text fields of the dataset (except 'notes') and the
+    # name of the uploading user to the metadata of each uploaded S3 object.
+    # S3 limits user-defined metadata to 2 KB per object, so sites whose
+    # datasets have long text fields may want to disable this. Defaults to True.
+    ckanext.s3filestore.upload_package_metadata = True
+
     # Queue used by s3 plugin, if not set, `default` queue is used
     ckanext.s3filestore.queue = bulk
 

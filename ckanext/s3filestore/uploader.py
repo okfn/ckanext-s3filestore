@@ -499,6 +499,8 @@ class S3ResourceUploader(BaseS3Uploader):
 
         self.use_filename = toolkit.asbool(config.get('ckanext.s3filestore.use_filename', False))
         self.delete_non_current_days = int(config.get('ckanext.s3filestore.delete_non_current_days', '-1'))
+        self.upload_package_metadata = toolkit.asbool(
+            config.get('ckanext.s3filestore.upload_package_metadata', True))
         self.storage_path = self.get_storage_path()
         self.filename = None
         self.old_filename = None
@@ -665,8 +667,9 @@ class S3ResourceUploader(BaseS3Uploader):
         # file to the appropriate key in the AWS bucket.
         if self.filename:
             filepath = self.get_path(id, self.filename)
+            extra_metadata = self._get_resource_metadata() if self.upload_package_metadata else None
             self.upload_to_key(filepath, self.upload_file, acl=self._get_target_acl(id),
-                               extra_metadata=self._get_resource_metadata())
+                               extra_metadata=extra_metadata)
 
         # The resource form only sets self.clear (via the input clear_upload)
         # to True when an uploaded file is not replaced by another uploaded

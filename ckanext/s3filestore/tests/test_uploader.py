@@ -466,6 +466,25 @@ class TestS3ResourceUploader():
         assert object_metadata['package_title'] == 'Test Dataset&#8212;with em dash'
         assert object_metadata['package_author'] == '&#25836;&#35069; &#26263;&#24433;'
 
+    def test_object_metadata_is_uploaded_by_default(self):
+        ''' Tests that the package fields are stored with the S3 object.
+        '''
+        dataset = self._test_dataset()
+        resource = self._upload_test_resource(dataset)
+
+        s3_object = self.s3.head_object(Bucket=self.bucket_name, Key=_get_object_key(resource))
+        assert s3_object['Metadata']['package_id'] == dataset['id']
+
+    @pytest.mark.ckan_config('ckanext.s3filestore.upload_package_metadata', 'False')
+    def test_object_metadata_can_be_disabled(self):
+        ''' Tests that the package fields are not stored with the S3 object
+        when the feature is turned off.
+        '''
+        resource = self._upload_test_resource()
+
+        s3_object = self.s3.head_object(Bucket=self.bucket_name, Key=_get_object_key(resource))
+        assert s3_object['Metadata'] == {}
+
     def test_ignoring_non_uploads(self):
         ''' Tests that resources not containing an upload are ignored.
         '''
