@@ -142,7 +142,7 @@ Optional:
     # name of the uploading user to the metadata of each uploaded S3 object.
     # S3 limits user-defined metadata to 2 KB per object, so sites whose
     # datasets have long text fields may want to disable this. Defaults to True.
-    ckanext.s3filestore.upload_package_metadata = True
+    ckanext.s3filestore.upload_package_metadata = False
 
     # Queue used by s3 plugin, if not set, `default` queue is used
     ckanext.s3filestore.queue = bulk
